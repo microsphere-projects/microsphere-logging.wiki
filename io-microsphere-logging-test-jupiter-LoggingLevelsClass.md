@@ -19,7 +19,7 @@ public @interface LoggingLevelsClass
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.2-SNAPSHOT`
+- **Current Project Version:** `0.1.3-SNAPSHOT`
 
 ## Version Compatibility
 
