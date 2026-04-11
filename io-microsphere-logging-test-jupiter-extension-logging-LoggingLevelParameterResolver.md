@@ -20,7 +20,7 @@ class LoggingLevelParameterResolver implements ParameterResolver
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.3-SNAPSHOT`
+- **Current Project Version:** `0.1.6-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,7 +32,7 @@ This component is tested and compatible with the following Java versions:
 | Java 11 | ✅ Compatible |
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
-| Java  25 | ✅ Compatible |
+| Java 25 | ✅ Compatible |
 
 ## Usage
 
