@@ -1,17 +1,17 @@
-# LoggerUtils
+# Log4j2Utils
 
 **Type:** `Class` | **Module:** `microsphere-log4j2` | **Package:** `io.microsphere.logging.log4j2.util` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-log4j2/src/main/java/io/microsphere/logging/log4j2/util/LoggerUtils.java`](https://github.com/microsphere-projects/microsphere-logging/blob/main/microsphere-log4j2/src/main/java/io/microsphere/logging/log4j2/util/LoggerUtils.java)
+> **Source:** [`microsphere-log4j2/src/main/java/io/microsphere/logging/log4j2/util/Log4j2Utils.java`](https://github.com/microsphere-projects/microsphere-logging/blob/main/microsphere-log4j2/src/main/java/io/microsphere/logging/log4j2/util/Log4j2Utils.java)
 
 ## Overview
 
-The Utilities class of Log4j2 Logger
+The utilities class for Log4j2
 
 ### Declaration
 
 ```java
-public abstract class LoggerUtils
+public abstract class Log4j2Utils implements Utils
 ```
 
 **Author:** Mercy
@@ -19,7 +19,7 @@ public abstract class LoggerUtils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.6-SNAPSHOT`
+- **Current Project Version:** `0.1.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -52,7 +52,7 @@ Add the following dependency to your `pom.xml`:
 ### Import
 
 ```java
-import io.microsphere.logging.log4j2.util.LoggerUtils;
+import io.microsphere.logging.log4j2.util.Log4j2Utils;
 ```
 
 ## API Reference
@@ -61,7 +61,7 @@ import io.microsphere.logging.log4j2.util.LoggerUtils;
 
 | Method | Description |
 |--------|-------------|
-| `getLoggerContext` | Get the LoggerContext |
+| `getConfiguration` | Get the `Configuration` |
 | `getLogger` | Get the Logger by specified name |
 | `getLogger` | Get the Logger by the request class |
 | `getLevel` | Get the Level of Logger by the specified logger name |
@@ -71,6 +71,14 @@ import io.microsphere.logging.log4j2.util.LoggerUtils;
 | `setLoggerLevel` | Set the Level of Logger |
 | `getLevelString` | Get the Level String of Logger by the specified logger name |
 | `getLevelString` | Get the Level String of Logger |
+| `findAppender` | Find the `Appender` by its name |
+| `getLoggerContext` | Get the `LoggerContext` |
+| `getLoggers` | Get all `Logger loggers` |
+| `doInLogger` |  |
+| `addAppender` |  |
+| `addAppenderForAllLoggers` |  |
+| `removeAppender` |  |
+| `removeAppenderForAllLoggers` |  |
 
 ### Method Details
 
@@ -100,6 +108,8 @@ Get the Level String of Logger by the specified logger name
 
 ## See Also
 
+- `LoggerContext`
+- `Configuration`
 - `Logger`
 
 ---

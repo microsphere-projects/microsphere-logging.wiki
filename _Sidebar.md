@@ -9,19 +9,23 @@
 - [Log4jLogger](io-microsphere-logging-log4j-Log4jLogger)
 - [Log4jLoggerFactory](io-microsphere-logging-log4j-Log4jLoggerFactory)
 - [Log4jLogging](io-microsphere-logging-log4j-Log4jLogging)
-- [LoggerUtils](io-microsphere-logging-log4j-util-LoggerUtils)
+- [Log4jUtils](io-microsphere-logging-log4j-util-Log4jUtils)
 
 **log4j2**
 
+- [DelegatingLayout](io-microsphere-logging-log4j2-layout-DelegatingLayout)
+- [InMemoryAppender](io-microsphere-logging-log4j2-appender-InMemoryAppender)
 - [Log4j2Logger](io-microsphere-logging-log4j2-Log4j2Logger)
 - [Log4j2LoggerFactory](io-microsphere-logging-log4j2-Log4j2LoggerFactory)
 - [Log4j2Logging](io-microsphere-logging-log4j2-Log4j2Logging)
-- [LoggerUtils](io-microsphere-logging-log4j2-util-LoggerUtils)
+- [Log4j2Utils](io-microsphere-logging-log4j2-util-Log4j2Utils)
+- [LogEventComparator](io-microsphere-logging-log4j2-LogEventComparator)
+- [SmartFileAppenderLayout](io-microsphere-logging-log4j2-layout-SmartFileAppenderLayout)
 
 **logback**
 
 - [LogbackLogging](io-microsphere-logging-logback-LogbackLogging)
-- [LoggerUtils](io-microsphere-logging-logback-util-LoggerUtils)
+- [LogbackUtils](io-microsphere-logging-logback-util-LogbackUtils)
 
 **logging-commons**
 

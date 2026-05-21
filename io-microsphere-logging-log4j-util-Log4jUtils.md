@@ -1,8 +1,8 @@
-# LoggerUtils
+# Log4jUtils
 
 **Type:** `Class` | **Module:** `microsphere-log4j` | **Package:** `io.microsphere.logging.log4j.util` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-log4j/src/main/java/io/microsphere/logging/log4j/util/LoggerUtils.java`](https://github.com/microsphere-projects/microsphere-logging/blob/main/microsphere-log4j/src/main/java/io/microsphere/logging/log4j/util/LoggerUtils.java)
+> **Source:** [`microsphere-log4j/src/main/java/io/microsphere/logging/log4j/util/Log4jUtils.java`](https://github.com/microsphere-projects/microsphere-logging/blob/main/microsphere-log4j/src/main/java/io/microsphere/logging/log4j/util/Log4jUtils.java)
 
 ## Overview
 
@@ -11,7 +11,7 @@ The Utilities class of Log4j Logger
 ### Declaration
 
 ```java
-public abstract class LoggerUtils
+public abstract class Log4jUtils
 ```
 
 **Author:** Mercy
@@ -19,7 +19,7 @@ public abstract class LoggerUtils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.6-SNAPSHOT`
+- **Current Project Version:** `0.1.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -52,7 +52,7 @@ Add the following dependency to your `pom.xml`:
 ### Import
 
 ```java
-import io.microsphere.logging.log4j.util.LoggerUtils;
+import io.microsphere.logging.log4j.util.Log4jUtils;
 ```
 
 ## API Reference

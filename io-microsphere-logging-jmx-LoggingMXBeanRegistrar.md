@@ -20,7 +20,7 @@ public abstract class LoggingMXBeanRegistrar
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.6-SNAPSHOT`
+- **Current Project Version:** `0.1.10-SNAPSHOT`
 
 ## Version Compatibility
 

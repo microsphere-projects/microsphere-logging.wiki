@@ -4,7 +4,7 @@ Welcome to the **Microsphere Logging Framework** wiki! This documentation is aut
 
 ## Project Information
 
-- **Current Version:** `0.1.6-SNAPSHOT`
+- **Current Version:** `0.1.10-SNAPSHOT`
 - **Java Compatibility:** Java 8, Java 11, Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-logging](https://github.com/microsphere-projects/microsphere-logging)
@@ -27,7 +27,7 @@ Welcome to the **Microsphere Logging Framework** wiki! This documentation is aut
 
 **`io.microsphere.logging.log4j.util`**
 
-- 📦 [LoggerUtils](io-microsphere-logging-log4j-util-LoggerUtils) - Class - Since 1.0.0
+- 📦 [Log4jUtils](io-microsphere-logging-log4j-util-Log4jUtils) - Class - Since 1.0.0
 
 ### microsphere-log4j2
 
@@ -36,10 +36,20 @@ Welcome to the **Microsphere Logging Framework** wiki! This documentation is aut
 - 📦 [Log4j2Logger](io-microsphere-logging-log4j2-Log4j2Logger) - Class - Since 1.0.0
 - 📦 [Log4j2LoggerFactory](io-microsphere-logging-log4j2-Log4j2LoggerFactory) - Class - Since 1.0.0
 - 📦 [Log4j2Logging](io-microsphere-logging-log4j2-Log4j2Logging) - Class - Since 1.0.0
+- 📦 [LogEventComparator](io-microsphere-logging-log4j2-LogEventComparator) - Class - Since 1.0.0
+
+**`io.microsphere.logging.log4j2.appender`**
+
+- 📦 [InMemoryAppender](io-microsphere-logging-log4j2-appender-InMemoryAppender) - Class - Since 1.0.0
+
+**`io.microsphere.logging.log4j2.layout`**
+
+- 📦 [DelegatingLayout](io-microsphere-logging-log4j2-layout-DelegatingLayout) - Class - Since 1.0.0
+- 📦 [SmartFileAppenderLayout](io-microsphere-logging-log4j2-layout-SmartFileAppenderLayout) - Class - Since 1.0.0
 
 **`io.microsphere.logging.log4j2.util`**
 
-- 📦 [LoggerUtils](io-microsphere-logging-log4j2-util-LoggerUtils) - Class - Since 1.0.0
+- 📦 [Log4j2Utils](io-microsphere-logging-log4j2-util-Log4j2Utils) - Class - Since 1.0.0
 
 ### microsphere-logback
 
@@ -49,7 +59,7 @@ Welcome to the **Microsphere Logging Framework** wiki! This documentation is aut
 
 **`io.microsphere.logging.logback.util`**
 
-- 📦 [LoggerUtils](io-microsphere-logging-logback-util-LoggerUtils) - Class - Since 1.0.0
+- 📦 [LogbackUtils](io-microsphere-logging-logback-util-LogbackUtils) - Class - Since 1.0.0
 
 ### microsphere-logging-commons
 

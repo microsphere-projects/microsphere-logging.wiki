@@ -1,8 +1,8 @@
-# LoggerUtils
+# LogbackUtils
 
 **Type:** `Class` | **Module:** `microsphere-logback` | **Package:** `io.microsphere.logging.logback.util` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-logback/src/main/java/io/microsphere/logging/logback/util/LoggerUtils.java`](https://github.com/microsphere-projects/microsphere-logging/blob/main/microsphere-logback/src/main/java/io/microsphere/logging/logback/util/LoggerUtils.java)
+> **Source:** [`microsphere-logback/src/main/java/io/microsphere/logging/logback/util/LogbackUtils.java`](https://github.com/microsphere-projects/microsphere-logging/blob/main/microsphere-logback/src/main/java/io/microsphere/logging/logback/util/LogbackUtils.java)
 
 ## Overview
 
@@ -11,7 +11,7 @@ The Utilities class of Logback Logger
 ### Declaration
 
 ```java
-public abstract class LoggerUtils
+public abstract class LogbackUtils
 ```
 
 **Author:** Mercy
@@ -19,7 +19,7 @@ public abstract class LoggerUtils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.6-SNAPSHOT`
+- **Current Project Version:** `0.1.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -52,7 +52,7 @@ Add the following dependency to your `pom.xml`:
 ### Import
 
 ```java
-import io.microsphere.logging.logback.util.LoggerUtils;
+import io.microsphere.logging.logback.util.LogbackUtils;
 ```
 
 ## API Reference
