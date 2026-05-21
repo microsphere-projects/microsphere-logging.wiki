@@ -19,7 +19,7 @@ public abstract class Log4j2Utils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,46 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `doInLogger`
+
+```java
+Log4j2Utils.doInLogger(logger -> logger.setLevel(Level.DEBUG));
+```
+
+#### `addAppender`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  Collection<Logger> loggers = Log4j2Utils.getLoggers();
+  Log4j2Utils.addAppender(appender, loggers);
+```
+
+#### `addAppenderForAllLoggers`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  Log4j2Utils.addAppenderForAllLoggers(appender);
+```
+
+#### `removeAppender`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  Collection<Logger> loggers = Log4j2Utils.getLoggers();
+  Log4j2Utils.removeAppender(appender, loggers);
+```
+
+#### `removeAppenderForAllLoggers`
+
+```java
+InMemoryAppender appender = Log4j2Utils.findAppender(InMemoryAppender.NAME);
+  Log4j2Utils.removeAppenderForAllLoggers(appender);
+```
 
 ## Usage
 
@@ -74,11 +114,11 @@ import io.microsphere.logging.log4j2.util.Log4j2Utils;
 | `findAppender` | Find the `Appender` by its name |
 | `getLoggerContext` | Get the `LoggerContext` |
 | `getLoggers` | Get all `Logger loggers` |
-| `doInLogger` |  |
-| `addAppender` |  |
-| `addAppenderForAllLoggers` |  |
-| `removeAppender` |  |
-| `removeAppenderForAllLoggers` |  |
+| `doInLogger` | Apply the given `Consumer` to each `Logger` in the current `LoggerContext`. |
+| `addAppender` | Add the given `Appender` to the specified `Logger` instances. |
+| `addAppenderForAllLoggers` | Add the given `Appender` to all `Logger` instances in the current `LoggerContext`. |
+| `removeAppender` | Remove the given `Appender` from the specified `Logger` instances. |
+| `removeAppenderForAllLoggers` | Remove the given `Appender` from all `Logger` instances in the current `LoggerContext`. |
 
 ### Method Details
 
@@ -105,6 +145,46 @@ public static String getLevelString(@Nonnull String loggerName)
 ```
 
 Get the Level String of Logger by the specified logger name
+
+#### `doInLogger`
+
+```java
+public static void doInLogger(Consumer<Logger> loggerConsumer)
+```
+
+Apply the given `Consumer` to each `Logger` in the current `LoggerContext`.
+
+#### `addAppender`
+
+```java
+public static void addAppender(Appender appender, Iterable<Logger> loggers)
+```
+
+Add the given `Appender` to the specified `Logger` instances.
+
+#### `addAppenderForAllLoggers`
+
+```java
+public static void addAppenderForAllLoggers(Appender appender)
+```
+
+Add the given `Appender` to all `Logger` instances in the current `LoggerContext`.
+
+#### `removeAppender`
+
+```java
+public static void removeAppender(Appender appender, Iterable<Logger> loggers)
+```
+
+Remove the given `Appender` from the specified `Logger` instances.
+
+#### `removeAppenderForAllLoggers`
+
+```java
+public static void removeAppenderForAllLoggers(Appender appender)
+```
+
+Remove the given `Appender` from all `Logger` instances in the current `LoggerContext`.
 
 ## See Also
 

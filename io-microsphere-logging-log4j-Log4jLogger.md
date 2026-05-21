@@ -19,7 +19,7 @@ class Log4jLogger extends AbstractLogger implements DelegatingWrapper
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,136 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `isTraceEnabled`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+```
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isTraceEnabled()) {
+    logger.trace("trace message");
+  }
+```
+
+#### `trace`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.trace("entering method foo");
+```
+
+#### `trace`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.trace("trace with exception", new RuntimeException("cause"));
+```
+
+#### `isDebugEnabled`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isDebugEnabled()) {
+    logger.debug("debug message");
+  }
+```
+
+#### `debug`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.debug("processing item");
+```
+
+#### `debug`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.debug("debug with exception", new RuntimeException("cause"));
+```
+
+#### `isInfoEnabled`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isInfoEnabled()) {
+    logger.info("application started");
+  }
+```
+
+#### `info`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.info("application started");
+```
+
+#### `info`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.info("info with exception", new RuntimeException("cause"));
+```
+
+#### `isWarnEnabled`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isWarnEnabled()) {
+    logger.warn("low memory");
+  }
+```
+
+#### `warn`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.warn("unexpected configuration value");
+```
+
+#### `warn`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.warn("warn with exception", new RuntimeException("cause"));
+```
+
+#### `isErrorEnabled`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isErrorEnabled()) {
+    logger.error("operation failed");
+  }
+```
+
+#### `error`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.error("operation failed");
+```
+
+#### `error`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.error("error with exception", new RuntimeException("cause"));
+```
+
+#### `getDelegate`
+
+```java
+Log4jLogger logger = new Log4jLogger("io.microsphere");
+  org.apache.log4j.Logger delegate = (org.apache.log4j.Logger) logger.getDelegate();
+```
 
 ## Usage
 
@@ -61,22 +191,235 @@ import io.microsphere.logging.log4j.Log4jLogger;
 
 | Method | Description |
 |--------|-------------|
-| `isTraceEnabled` |  |
-| `trace` |  |
-| `trace` |  |
-| `isDebugEnabled` |  |
-| `debug` |  |
-| `debug` |  |
-| `isInfoEnabled` |  |
-| `info` |  |
-| `info` |  |
-| `isWarnEnabled` |  |
-| `warn` |  |
-| `warn` |  |
-| `isErrorEnabled` |  |
-| `error` |  |
-| `error` |  |
-| `getDelegate` |  |
+| `isTraceEnabled` | Creates a new `Log4jLogger` for the given logger name. |
+| `trace` | {@inheritDoc} |
+| `trace` | {@inheritDoc} |
+| `isDebugEnabled` | {@inheritDoc} |
+| `debug` | {@inheritDoc} |
+| `debug` | {@inheritDoc} |
+| `isInfoEnabled` | {@inheritDoc} |
+| `info` | {@inheritDoc} |
+| `info` | {@inheritDoc} |
+| `isWarnEnabled` | {@inheritDoc} |
+| `warn` | {@inheritDoc} |
+| `warn` | {@inheritDoc} |
+| `isErrorEnabled` | {@inheritDoc} |
+| `error` | {@inheritDoc} |
+| `error` | {@inheritDoc} |
+| `getDelegate` | Returns the underlying Log4j `Logger` delegate. |
+
+### Method Details
+
+#### `isTraceEnabled`
+
+```java
+public boolean isTraceEnabled()
+```
+
+Creates a new `Log4jLogger` for the given logger name.
+
+#### `trace`
+
+```java
+public void trace(String message)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.trace("entering method foo");
+`</pre>
+
+#### `trace`
+
+```java
+public void trace(String message, Throwable t)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.trace("trace with exception", new RuntimeException("cause"));
+`</pre>
+
+#### `isDebugEnabled`
+
+```java
+public boolean isDebugEnabled()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isDebugEnabled()) {
+    logger.debug("debug message");
+  `
+}</pre>
+
+#### `debug`
+
+```java
+public void debug(String message)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.debug("processing item");
+`</pre>
+
+#### `debug`
+
+```java
+public void debug(String message, Throwable t)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.debug("debug with exception", new RuntimeException("cause"));
+`</pre>
+
+#### `isInfoEnabled`
+
+```java
+public boolean isInfoEnabled()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isInfoEnabled()) {
+    logger.info("application started");
+  `
+}</pre>
+
+#### `info`
+
+```java
+public void info(String message)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.info("application started");
+`</pre>
+
+#### `info`
+
+```java
+public void info(String message, Throwable t)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.info("info with exception", new RuntimeException("cause"));
+`</pre>
+
+#### `isWarnEnabled`
+
+```java
+public boolean isWarnEnabled()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isWarnEnabled()) {
+    logger.warn("low memory");
+  `
+}</pre>
+
+#### `warn`
+
+```java
+public void warn(String message)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.warn("unexpected configuration value");
+`</pre>
+
+#### `warn`
+
+```java
+public void warn(String message, Throwable t)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.warn("warn with exception", new RuntimeException("cause"));
+`</pre>
+
+#### `isErrorEnabled`
+
+```java
+public boolean isErrorEnabled()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  if (logger.isErrorEnabled()) {
+    logger.error("operation failed");
+  `
+}</pre>
+
+#### `error`
+
+```java
+public void error(String message)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.error("operation failed");
+`</pre>
+
+#### `error`
+
+```java
+public void error(String message, Throwable t)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  logger.error("error with exception", new RuntimeException("cause"));
+`</pre>
+
+#### `getDelegate`
+
+```java
+public Object getDelegate()
+```
+
+Returns the underlying Log4j `Logger` delegate.
+
+### Example Usage
+<pre>`Log4jLogger logger = new Log4jLogger("io.microsphere");
+  org.apache.log4j.Logger delegate = (org.apache.log4j.Logger) logger.getDelegate();
+`</pre>
 
 ## See Also
 

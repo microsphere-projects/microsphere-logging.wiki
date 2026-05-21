@@ -19,7 +19,7 @@ public class Log4j2Logging implements Logging
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,64 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `getRootLoggerName`
+
+```java
+Log4j2Logging logging = new Log4j2Logging();
+  String rootName = logging.getRootLoggerName();
+  // returns ""
+```
+
+#### `getLoggerNames`
+
+```java
+Log4j2Logging logging = new Log4j2Logging();
+  List<String> names = logging.getLoggerNames();
+```
+
+#### `getSupportedLoggingLevels`
+
+```java
+Log4j2Logging logging = new Log4j2Logging();
+  Set<String> levels = logging.getSupportedLoggingLevels();
+  // e.g. ["OFF", "FATAL", "ERROR", "WARN", "INFO", "DEBUG", "TRACE", "ALL"]
+```
+
+#### `getLoggerLevel`
+
+```java
+Log4j2Logging logging = new Log4j2Logging();
+  String level = logging.getLoggerLevel("io.microsphere");
+  // e.g. "INFO"
+```
+
+#### `setLoggerLevel`
+
+```java
+Log4j2Logging logging = new Log4j2Logging();
+  logging.setLoggerLevel("io.microsphere", "DEBUG");
+```
+
+#### `getName`
+
+```java
+Log4j2Logging logging = new Log4j2Logging();
+  String name = logging.getName();
+  // returns "Log4j2"
+```
+
+#### `getPriority`
+
+```java
+Log4j2Logging logging = new Log4j2Logging();
+  int priority = logging.getPriority();
+  // returns Log4j2Logging.PRIORITY
+```
 
 ## Usage
 
@@ -61,13 +119,110 @@ import io.microsphere.logging.log4j2.Log4j2Logging;
 
 | Method | Description |
 |--------|-------------|
-| `getRootLoggerName` |  |
-| `getLoggerNames` |  |
-| `getSupportedLoggingLevels` |  |
-| `getLoggerLevel` |  |
-| `setLoggerLevel` |  |
-| `getName` |  |
-| `getPriority` |  |
+| `getRootLoggerName` | The priority of `Log4j2Logging` |
+| `getLoggerNames` | {@inheritDoc} |
+| `getSupportedLoggingLevels` | {@inheritDoc} |
+| `getLoggerLevel` | {@inheritDoc} |
+| `setLoggerLevel` | {@inheritDoc} |
+| `getName` | {@inheritDoc} |
+| `getPriority` | {@inheritDoc} |
+
+### Method Details
+
+#### `getRootLoggerName`
+
+```java
+public String getRootLoggerName()
+```
+
+The priority of `Log4j2Logging`
+/
+public static final int PRIORITY = NORMAL_PRIORITY - 5;
+
+/**
+All Logging Levels : "OFF", "FATAL", "ERROR", "WARN", "INFO", "DEBUG", "TRACE", "ALL"
+
+#### `getLoggerNames`
+
+```java
+public List<String> getLoggerNames()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4j2Logging logging = new Log4j2Logging();
+  List names = logging.getLoggerNames();
+`</pre>
+
+#### `getSupportedLoggingLevels`
+
+```java
+public Set<String> getSupportedLoggingLevels()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4j2Logging logging = new Log4j2Logging();
+  Set levels = logging.getSupportedLoggingLevels();
+  // e.g. ["OFF", "FATAL", "ERROR", "WARN", "INFO", "DEBUG", "TRACE", "ALL"]
+`</pre>
+
+#### `getLoggerLevel`
+
+```java
+public String getLoggerLevel(String loggerName)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4j2Logging logging = new Log4j2Logging();
+  String level = logging.getLoggerLevel("io.microsphere");
+  // e.g. "INFO"
+`</pre>
+
+#### `setLoggerLevel`
+
+```java
+public void setLoggerLevel(String loggerName, String levelName)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4j2Logging logging = new Log4j2Logging();
+  logging.setLoggerLevel("io.microsphere", "DEBUG");
+`</pre>
+
+#### `getName`
+
+```java
+public String getName()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4j2Logging logging = new Log4j2Logging();
+  String name = logging.getName();
+  // returns "Log4j2"
+`</pre>
+
+#### `getPriority`
+
+```java
+public int getPriority()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4j2Logging logging = new Log4j2Logging();
+  int priority = logging.getPriority();
+  // returns Log4j2Logging.PRIORITY
+`</pre>
 
 ## See Also
 

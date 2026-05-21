@@ -20,7 +20,7 @@ class LoggingLevelParameterResolver implements ParameterResolver
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -33,6 +33,28 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `supportsParameter`
+
+```java
+LoggingLevelParameterResolver resolver = new LoggingLevelParameterResolver("DEBUG", 0);
+```
+
+```java
+// Returns true if the parameter type is String (for level) or int (for index)
+  boolean supported = resolver.supportsParameter(parameterContext, extensionContext);
+```
+
+#### `resolveParameter`
+
+```java
+// Returns the level string for String parameters, or the index for int parameters
+  Object value = resolver.resolveParameter(parameterContext, extensionContext);
+```
 
 ## Usage
 
@@ -62,8 +84,31 @@ import io.microsphere.logging.test.jupiter.extension.logging.LoggingLevelParamet
 
 | Method | Description |
 |--------|-------------|
-| `supportsParameter` |  |
-| `resolveParameter` |  |
+| `supportsParameter` | Creates a new `LoggingLevelParameterResolver` with the given level and index. |
+| `resolveParameter` | {@inheritDoc} |
+
+### Method Details
+
+#### `supportsParameter`
+
+```java
+public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext)
+```
+
+Creates a new `LoggingLevelParameterResolver` with the given level and index.
+
+#### `resolveParameter`
+
+```java
+public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`// Returns the level string for String parameters, or the index for int parameters
+  Object value = resolver.resolveParameter(parameterContext, extensionContext);
+`</pre>
 
 ## See Also
 

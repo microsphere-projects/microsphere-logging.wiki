@@ -19,7 +19,7 @@ public class LoggingLevelsRule implements TestRule
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,24 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `apply`
+
+```java
+LoggingLevelsRule rule = LoggingLevelsRule.levels("TRACE", "DEBUG", "INFO");
+  // JUnit 4 applies the rule, iterating through each logging level
+```
+
+#### `levels`
+
+```java
+@ClassRule
+  public static final LoggingLevelsRule loggingLevelsRule = LoggingLevelsRule.levels("TRACE", "DEBUG", "INFO");
+```
 
 ## Usage
 
@@ -61,8 +79,31 @@ import io.microsphere.logging.test.junit4.LoggingLevelsRule;
 
 | Method | Description |
 |--------|-------------|
-| `apply` |  |
-| `levels` |  |
+| `apply` | {@inheritDoc} |
+| `levels` | Creates a new `LoggingLevelsRule` for the given logging levels. |
+
+### Method Details
+
+#### `apply`
+
+```java
+public Statement apply(Statement base, Description description)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`LoggingLevelsRule rule = LoggingLevelsRule.levels("TRACE", "DEBUG", "INFO");
+  // JUnit 4 applies the rule, iterating through each logging level
+`</pre>
+
+#### `levels`
+
+```java
+public static LoggingLevelsRule levels(String... levels)
+```
+
+Creates a new `LoggingLevelsRule` for the given logging levels.
 
 ## See Also
 

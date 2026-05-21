@@ -4,7 +4,7 @@ Welcome to the **Microsphere Logging Framework** wiki! This documentation is aut
 
 ## Project Information
 
-- **Current Version:** `0.1.10-SNAPSHOT`
+- **Current Version:** `0.1.11-SNAPSHOT`
 - **Java Compatibility:** Java 8, Java 11, Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-logging](https://github.com/microsphere-projects/microsphere-logging)

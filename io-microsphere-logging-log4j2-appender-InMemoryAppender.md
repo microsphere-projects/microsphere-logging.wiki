@@ -19,7 +19,7 @@ public class InMemoryAppender extends AbstractLifeCycle implements Appender
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,99 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `append`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  appender.start();
+  LogEvent event = Log4jLogEvent.newBuilder()
+      .setLoggerName("test.logger")
+      .setLevel(Level.INFO)
+      .setMessage(new SimpleMessage("hello"))
+      .build();
+  appender.append(event);
+```
+
+#### `getName`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  String name = appender.getName(); // "InMemory"
+```
+
+#### `ignoreExceptions`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  Layout<?> layout = appender.getLayout(); // null
+```
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  boolean ignore = appender.ignoreExceptions(); // false
+```
+
+#### `getHandler`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  ErrorHandler handler = appender.getHandler(); // null
+```
+
+#### `setHandler`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  appender.setHandler(null); // no-op
+```
+
+#### `initialize`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  appender.initialize();
+```
+
+#### `start`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  appender.start();
+  // appender is now ready to record events
+```
+
+#### `stop`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  appender.start();
+  appender.append(event);
+  appender.stop(); // clears buffered events
+```
+
+#### `transfer`
+
+```java
+InMemoryAppender source = new InMemoryAppender();
+  source.start();
+  source.append(event);
+  FileAppender target = ...;
+  source.transfer(target);
+```
+
+#### `findInMemoryAppender`
+
+```java
+InMemoryAppender appender = InMemoryAppender.findInMemoryAppender();
+  if (appender != null) {
+    appender.transfer(anotherAppender);
+  }
+```
 
 ## Usage
 
@@ -61,15 +154,23 @@ import io.microsphere.logging.log4j2.appender.InMemoryAppender;
 
 | Method | Description |
 |--------|-------------|
-| `transfer` | The name of `InMemoryAppender` |
-| `findInMemoryAppender` |  |
+| `append` | The name of `InMemoryAppender` |
+| `getName` | Returns the name of this appender, which is `#NAME`. |
+| `ignoreExceptions` | Returns `null` because this appender does not use a `Layout`. |
+| `getHandler` | Returns `null` because this appender does not use an `ErrorHandler`. |
+| `setHandler` | No-op: this appender does not support setting an `ErrorHandler`. |
+| `initialize` | Initializes the appender lifecycle. |
+| `start` | Starts the appender lifecycle. |
+| `stop` | Stops the appender lifecycle and clears all recorded `LogEvent` instances. |
+| `transfer` | Transfer all log events to another `Appender` |
+| `findInMemoryAppender` | Finds and returns the `InMemoryAppender` registered in the current Log4j2 configuration, |
 
 ### Method Details
 
-#### `transfer`
+#### `append`
 
 ```java
-public void transfer(Appender appender)
+public void append(LogEvent event)
 ```
 
 The name of `InMemoryAppender`
@@ -77,6 +178,100 @@ The name of `InMemoryAppender`
 public static final String NAME = "InMemory";
 
 private final Set logEvents = new ConcurrentSkipListSet<>(INSTANCE);
+
+/**
+Appends the given `LogEvent` to the in-memory collection.
+
+#### `getName`
+
+```java
+public String getName()
+```
+
+Returns the name of this appender, which is `#NAME`.
+
+#### `ignoreExceptions`
+
+```java
+public boolean ignoreExceptions()
+```
+
+Returns `null` because this appender does not use a `Layout`.
+
+#### `getHandler`
+
+```java
+public ErrorHandler getHandler()
+```
+
+Returns `null` because this appender does not use an `ErrorHandler`.
+
+#### `setHandler`
+
+```java
+public void setHandler(ErrorHandler handler)
+```
+
+No-op: this appender does not support setting an `ErrorHandler`.
+
+#### `initialize`
+
+```java
+public void initialize()
+```
+
+Initializes the appender lifecycle.
+
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  appender.initialize();
+`</pre>
+
+#### `start`
+
+```java
+public void start()
+```
+
+Starts the appender lifecycle.
+
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  appender.start();
+  // appender is now ready to record events
+`</pre>
+
+#### `stop`
+
+```java
+public void stop()
+```
+
+Stops the appender lifecycle and clears all recorded `LogEvent` instances.
+
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  appender.start();
+  appender.append(event);
+  appender.stop(); // clears buffered events
+`</pre>
+
+#### `transfer`
+
+```java
+public void transfer(Appender appender)
+```
+
+Transfer all log events to another `Appender`
+
+#### `findInMemoryAppender`
+
+```java
+public static InMemoryAppender findInMemoryAppender()
+```
+
+Finds and returns the `InMemoryAppender` registered in the current Log4j2 configuration,
+or `null` if none is registered.
 
 ## See Also
 

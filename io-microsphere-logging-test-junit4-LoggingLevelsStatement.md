@@ -19,7 +19,7 @@ public class LoggingLevelsStatement extends Statement
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,22 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `evaluate`
+
+```java
+LoggingLevelsStatement statement = new LoggingLevelsStatement(base, description, "TRACE", "DEBUG", "INFO");
+```
+
+```java
+// Used internally by LoggingLevelsRule; each test method is executed with TRACE, DEBUG and INFO level
+  @ClassRule
+  public static final LoggingLevelsRule rule = LoggingLevelsRule.levels("TRACE", "DEBUG", "INFO");
+```
 
 ## Usage
 
@@ -61,7 +77,17 @@ import io.microsphere.logging.test.junit4.LoggingLevelsStatement;
 
 | Method | Description |
 |--------|-------------|
-| `evaluate` |  |
+| `evaluate` | Creates a new `LoggingLevelsStatement` with the specified statement, description, and logging levels. |
+
+### Method Details
+
+#### `evaluate`
+
+```java
+public void evaluate()
+```
+
+Creates a new `LoggingLevelsStatement` with the specified statement, description, and logging levels.
 
 ## See Also
 

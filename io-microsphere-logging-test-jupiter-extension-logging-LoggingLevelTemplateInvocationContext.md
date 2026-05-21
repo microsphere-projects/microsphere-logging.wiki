@@ -20,7 +20,7 @@ class LoggingLevelTemplateInvocationContext implements ClassTemplateInvocationCo
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -33,6 +33,37 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `getDisplayName`
+
+```java
+List<Logging> loggings = LoggingUtils.loadAll();
+  LoggingLevelTemplateInvocationContext ctx =
+      new LoggingLevelTemplateInvocationContext(loggings, new String[]{"io.microsphere"}, "DEBUG", 0, false);
+```
+
+```java
+LoggingLevelTemplateInvocationContext ctx = ...;
+  String displayName = ctx.getDisplayName(1); // e.g. "[DEBUG]"
+```
+
+#### `getAdditionalExtensions`
+
+```java
+LoggingLevelTemplateInvocationContext ctx = ...;
+  List<Extension> extensions = ctx.getAdditionalExtensions();
+```
+
+#### `prepareInvocation`
+
+```java
+LoggingLevelTemplateInvocationContext ctx = ...;
+  ctx.prepareInvocation(extensionContext);
+```
 
 ## Usage
 
@@ -62,9 +93,40 @@ import io.microsphere.logging.test.jupiter.extension.logging.LoggingLevelTemplat
 
 | Method | Description |
 |--------|-------------|
-| `getDisplayName` |  |
-| `getAdditionalExtensions` |  |
-| `prepareInvocation` |  |
+| `getDisplayName` | Creates a new `LoggingLevelTemplateInvocationContext`. |
+| `getAdditionalExtensions` | {@inheritDoc} |
+| `prepareInvocation` | Prepares the invocation context before each test execution. |
+
+### Method Details
+
+#### `getDisplayName`
+
+```java
+public String getDisplayName(int invocationIndex)
+```
+
+Creates a new `LoggingLevelTemplateInvocationContext`.
+
+#### `getAdditionalExtensions`
+
+```java
+public List<Extension> getAdditionalExtensions()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`LoggingLevelTemplateInvocationContext ctx = ...;
+  List extensions = ctx.getAdditionalExtensions();
+`</pre>
+
+#### `prepareInvocation`
+
+```java
+public void prepareInvocation(ExtensionContext context)
+```
+
+Prepares the invocation context before each test execution.
 
 ## See Also
 

@@ -19,7 +19,7 @@ public class SmartFileAppenderLayout<T extends Serializable> implements Layout<T
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,62 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `getFooter`
+
+```java
+LoggerContext context = (LoggerContext) LogManager.getContext(false);
+  SmartFileAppenderLayout<?> layout = new SmartFileAppenderLayout<>(context);
+```
+
+```java
+SmartFileAppenderLayout<?> layout = new SmartFileAppenderLayout<>(context);
+  byte[] footer = layout.getFooter();
+```
+
+#### `getHeader`
+
+```java
+SmartFileAppenderLayout<?> layout = new SmartFileAppenderLayout<>(context);
+  byte[] header = layout.getHeader();
+```
+
+#### `toByteArray`
+
+```java
+SmartFileAppenderLayout<?> layout = new SmartFileAppenderLayout<>(context);
+  byte[] bytes = layout.toByteArray(logEvent);
+```
+
+#### `toSerializable`
+
+```java
+SmartFileAppenderLayout<?> layout = new SmartFileAppenderLayout<>(context);
+  Object serialized = layout.toSerializable(logEvent);
+```
+
+#### `getContentType`
+
+```java
+SmartFileAppenderLayout<?> layout = new SmartFileAppenderLayout<>(context);
+  String contentType = layout.getContentType();
+```
+
+#### `encode`
+
+```java
+SmartFileAppenderLayout<?> layout = new SmartFileAppenderLayout<>(context);
+  Map<String, String> format = layout.getContentFormat();
+```
+
+```java
+SmartFileAppenderLayout<?> layout = new SmartFileAppenderLayout<>(context);
+  layout.encode(logEvent, destination);
+```
 
 ## Usage
 
@@ -61,12 +117,89 @@ import io.microsphere.logging.log4j2.layout.SmartFileAppenderLayout;
 
 | Method | Description |
 |--------|-------------|
-| `getFooter` |  |
-| `getHeader` |  |
-| `toByteArray` |  |
-| `toSerializable` |  |
-| `getContentType` |  |
-| `encode` |  |
+| `getFooter` | Creates a new `SmartFileAppenderLayout` that inspects the given `LoggerContext` |
+| `getHeader` | {@inheritDoc} |
+| `toByteArray` | {@inheritDoc} |
+| `toSerializable` | {@inheritDoc} |
+| `getContentType` | {@inheritDoc} |
+| `encode` | {@inheritDoc} |
+
+### Method Details
+
+#### `getFooter`
+
+```java
+public byte[] getFooter()
+```
+
+Creates a new `SmartFileAppenderLayout` that inspects the given `LoggerContext`
+to select the appropriate delegating `Layout` per logger name.
+
+#### `getHeader`
+
+```java
+public byte[] getHeader()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`SmartFileAppenderLayout layout = new SmartFileAppenderLayout<>(context);
+  byte[] header = layout.getHeader();
+`</pre>
+
+#### `toByteArray`
+
+```java
+public byte[] toByteArray(LogEvent event)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`SmartFileAppenderLayout layout = new SmartFileAppenderLayout<>(context);
+  byte[] bytes = layout.toByteArray(logEvent);
+`</pre>
+
+#### `toSerializable`
+
+```java
+public T toSerializable(LogEvent event)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`SmartFileAppenderLayout layout = new SmartFileAppenderLayout<>(context);
+  Object serialized = layout.toSerializable(logEvent);
+`</pre>
+
+#### `getContentType`
+
+```java
+public String getContentType()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`SmartFileAppenderLayout layout = new SmartFileAppenderLayout<>(context);
+  String contentType = layout.getContentType();
+`</pre>
+
+#### `encode`
+
+```java
+public void encode(LogEvent source, ByteBufferDestination destination)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`SmartFileAppenderLayout layout = new SmartFileAppenderLayout<>(context);
+  Map format = layout.getContentFormat();
+`</pre>
+/
 
 ## See Also
 

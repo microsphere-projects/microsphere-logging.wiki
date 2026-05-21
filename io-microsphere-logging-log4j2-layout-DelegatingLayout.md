@@ -19,7 +19,7 @@ public class DelegatingLayout<T extends Serializable> implements Layout<T>
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,81 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `getFooter`
+
+```java
+Layout<String> patternLayout = PatternLayout.newBuilder().withPattern("%m").build();
+  DelegatingLayout<String> layout = new DelegatingLayout<>(patternLayout);
+```
+
+```java
+DelegatingLayout<String> layout = new DelegatingLayout<>();
+  layout.setDelegate(PatternLayout.newBuilder().withPattern("%m").build());
+```
+
+```java
+DelegatingLayout<?> layout = new DelegatingLayout<>(delegate);
+  byte[] footer = layout.getFooter();
+```
+
+#### `getHeader`
+
+```java
+DelegatingLayout<?> layout = new DelegatingLayout<>(delegate);
+  byte[] header = layout.getHeader();
+```
+
+#### `toByteArray`
+
+```java
+DelegatingLayout<?> layout = new DelegatingLayout<>(delegate);
+  byte[] bytes = layout.toByteArray(logEvent);
+```
+
+#### `toSerializable`
+
+```java
+DelegatingLayout<?> layout = new DelegatingLayout<>(delegate);
+  Object serialized = layout.toSerializable(logEvent);
+```
+
+#### `getContentType`
+
+```java
+DelegatingLayout<?> layout = new DelegatingLayout<>(delegate);
+  String contentType = layout.getContentType();
+```
+
+#### `encode`
+
+```java
+DelegatingLayout<?> layout = new DelegatingLayout<>(delegate);
+  Map<String, String> format = layout.getContentFormat();
+```
+
+```java
+DelegatingLayout<?> layout = new DelegatingLayout<>(delegate);
+  layout.encode(logEvent, destination);
+```
+
+#### `getDelegate`
+
+```java
+DelegatingLayout<String> layout = new DelegatingLayout<>(patternLayout);
+  Layout<String> delegate = layout.getDelegate();
+```
+
+#### `setDelegate`
+
+```java
+DelegatingLayout<String> layout = new DelegatingLayout<>();
+  layout.setDelegate(PatternLayout.newBuilder().withPattern("%d %m").build());
+```
 
 ## Usage
 
@@ -61,14 +136,90 @@ import io.microsphere.logging.log4j2.layout.DelegatingLayout;
 
 | Method | Description |
 |--------|-------------|
-| `getFooter` |  |
-| `getHeader` |  |
-| `toByteArray` |  |
-| `toSerializable` |  |
-| `getContentType` |  |
-| `encode` |  |
-| `getDelegate` |  |
-| `setDelegate` |  |
+| `getFooter` | Creates a new `DelegatingLayout` wrapping the given delegate `Layout`. |
+| `getHeader` | {@inheritDoc} |
+| `toByteArray` | {@inheritDoc} |
+| `toSerializable` | {@inheritDoc} |
+| `getContentType` | {@inheritDoc} |
+| `encode` | {@inheritDoc} |
+| `getDelegate` | Returns the underlying delegate `Layout`. |
+| `setDelegate` | Sets a new delegate `Layout`. |
+
+### Method Details
+
+#### `getFooter`
+
+```java
+public byte[] getFooter()
+```
+
+Creates a new `DelegatingLayout` wrapping the given delegate `Layout`.
+
+#### `getHeader`
+
+```java
+public byte[] getHeader()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`DelegatingLayout layout = new DelegatingLayout<>(delegate);
+  byte[] header = layout.getHeader();
+`</pre>
+
+#### `toByteArray`
+
+```java
+public byte[] toByteArray(LogEvent event)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`DelegatingLayout layout = new DelegatingLayout<>(delegate);
+  byte[] bytes = layout.toByteArray(logEvent);
+`</pre>
+
+#### `toSerializable`
+
+```java
+public T toSerializable(LogEvent event)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`DelegatingLayout layout = new DelegatingLayout<>(delegate);
+  Object serialized = layout.toSerializable(logEvent);
+`</pre>
+
+#### `getContentType`
+
+```java
+public String getContentType()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`DelegatingLayout layout = new DelegatingLayout<>(delegate);
+  String contentType = layout.getContentType();
+`</pre>
+
+#### `encode`
+
+```java
+public void encode(LogEvent source, ByteBufferDestination destination)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`DelegatingLayout layout = new DelegatingLayout<>(delegate);
+  Map format = layout.getContentFormat();
+`</pre>
+/
 
 ## See Also
 

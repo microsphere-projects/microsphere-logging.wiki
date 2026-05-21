@@ -19,7 +19,7 @@ public abstract class LoggingLevelsExtension<A extends Annotation> implements Cl
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,37 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `supportsClassTemplate`
+
+```java
+// Typically extended by concrete subclasses:
+  public class LoggingLevelsTestExtension extends LoggingLevelsExtension<LoggingLevelsTest> {}
+```
+
+```java
+// Always returns true so this extension supports any class template context
+  boolean supported = extension.supportsClassTemplate(context);
+```
+
+#### `supportsTestTemplate`
+
+```java
+// Always returns true so this extension supports any test template context
+  boolean supported = extension.supportsTestTemplate(context);
+```
+
+#### `provideTestTemplateInvocationContexts`
+
+```java
+// Provides one invocation context per logging level declared in @LoggingLevelsTest
+  Stream<TestTemplateInvocationContext> contexts =
+      extension.provideTestTemplateInvocationContexts(extensionContext);
+```
 
 ## Usage
 
@@ -61,9 +92,70 @@ import io.microsphere.logging.test.jupiter.extension.logging.LoggingLevelsExtens
 
 | Method | Description |
 |--------|-------------|
-| `supportsClassTemplate` |  |
-| `supportsTestTemplate` |  |
-| `provideTestTemplateInvocationContexts` |  |
+| `supportsClassTemplate` | Creates a new `LoggingLevelsExtension` resolving the annotation type from the generic type parameter. |
+| `supportsTestTemplate` | {@inheritDoc} |
+| `provideTestTemplateInvocationContexts` | {@inheritDoc} |
+
+### Method Details
+
+#### `supportsClassTemplate`
+
+```java
+public boolean supportsClassTemplate(ExtensionContext context)
+```
+
+Creates a new `LoggingLevelsExtension` resolving the annotation type from the generic type parameter.
+
+### Example Usage
+<pre>`// Typically extended by concrete subclasses:
+  public class LoggingLevelsTestExtension extends LoggingLevelsExtension {`
+}</pre>
+/
+public LoggingLevelsExtension() {
+this.annotationType = resolveAnnotationType();
+}
+
+private Class resolveAnnotationType() {
+return from(getClass())
+.as(LoggingLevelsExtension.class)
+.getGenericType(0)
+.toClass();
+}
+
+/**
+{@inheritDoc}
+
+### Example Usage
+<pre>`// Always returns true so this extension supports any class template context
+  boolean supported = extension.supportsClassTemplate(context);
+`</pre>
+
+#### `supportsTestTemplate`
+
+```java
+public boolean supportsTestTemplate(ExtensionContext context)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`// Always returns true so this extension supports any test template context
+  boolean supported = extension.supportsTestTemplate(context);
+`</pre>
+
+#### `provideTestTemplateInvocationContexts`
+
+```java
+public Stream<TestTemplateInvocationContext> provideTestTemplateInvocationContexts(ExtensionContext context)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`// Provides one invocation context per logging level declared in @LoggingLevelsTest
+  Stream contexts =
+      extension.provideTestTemplateInvocationContexts(extensionContext);
+`</pre>
 
 ## See Also
 

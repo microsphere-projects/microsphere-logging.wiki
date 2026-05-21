@@ -19,7 +19,7 @@ public class Log4j2LoggerFactory extends LoggerFactory
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.1.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +32,31 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Method Examples
+
+#### `createLogger`
+
+```java
+Log4j2LoggerFactory factory = new Log4j2LoggerFactory();
+  String className = factory.getDelegateLoggerClassName();
+  // returns "org.apache.logging.log4j.Logger"
+```
+
+```java
+Log4j2LoggerFactory factory = new Log4j2LoggerFactory();
+  Logger logger = factory.createLogger("io.microsphere");
+```
+
+#### `getPriority`
+
+```java
+Log4j2LoggerFactory factory = new Log4j2LoggerFactory();
+  int priority = factory.getPriority();
+  // returns Log4j2Logging.PRIORITY
+```
 
 ## Usage
 
@@ -61,8 +86,39 @@ import io.microsphere.logging.log4j2.Log4j2LoggerFactory;
 
 | Method | Description |
 |--------|-------------|
-| `createLogger` |  |
-| `getPriority` |  |
+| `createLogger` | {@inheritDoc} |
+| `getPriority` | {@inheritDoc} |
+
+### Method Details
+
+#### `createLogger`
+
+```java
+public Logger createLogger(String name)
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4j2LoggerFactory factory = new Log4j2LoggerFactory();
+  String className = factory.getDelegateLoggerClassName();
+  // returns "org.apache.logging.log4j.Logger"
+`</pre>
+/
+
+#### `getPriority`
+
+```java
+public int getPriority()
+```
+
+{@inheritDoc}
+
+### Example Usage
+<pre>`Log4j2LoggerFactory factory = new Log4j2LoggerFactory();
+  int priority = factory.getPriority();
+  // returns Log4j2Logging.PRIORITY
+`</pre>
 
 ## See Also
 
