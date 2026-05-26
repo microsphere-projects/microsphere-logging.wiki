@@ -19,7 +19,7 @@ public abstract class Log4j2Utils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.11-SNAPSHOT`
+- **Current Project Version:** `0.1.12-SNAPSHOT`
 
 ## Version Compatibility
 
