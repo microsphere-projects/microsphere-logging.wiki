@@ -19,7 +19,7 @@ public class LoggingLevelsStatement extends Statement
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.12-SNAPSHOT`
+- **Current Project Version:** `0.1.14-SNAPSHOT`
 
 ## Version Compatibility
 
