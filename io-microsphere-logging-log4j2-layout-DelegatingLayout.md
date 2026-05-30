@@ -155,6 +155,11 @@ public byte[] getFooter()
 
 Creates a new `DelegatingLayout` wrapping the given delegate `Layout`.
 
+### Example Usage
+<pre>`Layout patternLayout = PatternLayout.newBuilder().withPattern("%m").build();
+  DelegatingLayout layout = new DelegatingLayout<>(patternLayout);
+`</pre>
+
 #### `getHeader`
 
 ```java
@@ -220,6 +225,32 @@ public void encode(LogEvent source, ByteBufferDestination destination)
   Map format = layout.getContentFormat();
 `</pre>
 /
+
+#### `getDelegate`
+
+```java
+public Layout<T> getDelegate()
+```
+
+Returns the underlying delegate `Layout`.
+
+### Example Usage
+<pre>`DelegatingLayout layout = new DelegatingLayout<>(patternLayout);
+  Layout delegate = layout.getDelegate();
+`</pre>
+
+#### `setDelegate`
+
+```java
+public void setDelegate(Layout<T> delegate)
+```
+
+Sets a new delegate `Layout`.
+
+### Example Usage
+<pre>`DelegatingLayout layout = new DelegatingLayout<>();
+  layout.setDelegate(PatternLayout.newBuilder().withPattern("%d %m").build());
+`</pre>
 
 ## See Also
 

@@ -127,6 +127,11 @@ public List<String> getLoggerNames()
 
 Creates a new `LoggingMXBeanAdapter` wrapping the given `Logging` instance.
 
+### Example Usage
+<pre>`Logging logging = LoggingUtils.load();
+  LoggingMXBeanAdapter adapter = new LoggingMXBeanAdapter(logging);
+`</pre>
+
 #### `getLoggerLevel`
 
 ```java

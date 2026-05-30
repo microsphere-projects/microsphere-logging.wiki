@@ -107,6 +107,12 @@ public String getDisplayName(int invocationIndex)
 
 Creates a new `LoggingLevelTemplateInvocationContext`.
 
+### Example Usage
+<pre>`List loggings = LoggingUtils.loadAll();
+  LoggingLevelTemplateInvocationContext ctx =
+      new LoggingLevelTemplateInvocationContext(loggings, new String[]{"io.microsphere"`, "DEBUG", 0, false);
+}</pre>
+
 #### `getAdditionalExtensions`
 
 ```java
@@ -127,6 +133,11 @@ public void prepareInvocation(ExtensionContext context)
 ```
 
 Prepares the invocation context before each test execution.
+
+### Example Usage
+<pre>`LoggingLevelTemplateInvocationContext ctx = ...;
+  ctx.prepareInvocation(extensionContext);
+`</pre>
 
 ## See Also
 

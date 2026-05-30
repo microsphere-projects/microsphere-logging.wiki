@@ -89,6 +89,19 @@ import io.microsphere.logging.test.jupiter.extension.logging.LoggingLevelCallbac
 
 ### Method Details
 
+#### `beforeEach`
+
+```java
+public void beforeEach(ExtensionContext context)
+```
+
+Creates a new `LoggingLevelCallback`.
+
+### Example Usage
+<pre>`List loggings = LoggingUtils.loadAll();
+  LoggingLevelCallback callback = new LoggingLevelCallback(loggings, new String[]{"io.microsphere"`, "DEBUG");
+}</pre>
+
 #### `afterEach`
 
 ```java
@@ -96,6 +109,11 @@ public void afterEach(ExtensionContext context)
 ```
 
 Restores the original logging levels for each logger name after each test method completes.
+
+### Example Usage
+<pre>`// Called automatically by JUnit 5 after each test method in a @LoggingLevelsTest template
+  callback.afterEach(extensionContext);
+`</pre>
 
 ## See Also
 

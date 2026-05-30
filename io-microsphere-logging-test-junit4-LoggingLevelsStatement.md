@@ -89,6 +89,10 @@ public void evaluate()
 
 Creates a new `LoggingLevelsStatement` with the specified statement, description, and logging levels.
 
+### Example Usage
+<pre>`LoggingLevelsStatement statement = new LoggingLevelsStatement(base, description, "TRACE", "DEBUG", "INFO");
+`</pre>
+
 ## See Also
 
 - `Statement`

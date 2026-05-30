@@ -97,6 +97,10 @@ public boolean supportsParameter(ParameterContext parameterContext, ExtensionCon
 
 Creates a new `LoggingLevelParameterResolver` with the given level and index.
 
+### Example Usage
+<pre>`LoggingLevelParameterResolver resolver = new LoggingLevelParameterResolver("DEBUG", 0);
+`</pre>
+
 #### `resolveParameter`
 
 ```java

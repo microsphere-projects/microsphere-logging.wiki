@@ -105,6 +105,9 @@ public static LoggingLevelsRule levels(String... levels)
 
 Creates a new `LoggingLevelsRule` for the given logging levels.
 
+### Example Usage
+<pre>{@code
+
 ## See Also
 
 - `LoggingLevelsStatement`

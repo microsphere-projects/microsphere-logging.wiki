@@ -182,6 +182,17 @@ private final ConcurrentSkipListSet logEvents = new ConcurrentSkipListSet<>(INST
 /**
 Appends the given `LogEvent` to the in-memory collection.
 
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  appender.start();
+  LogEvent event = Log4jLogEvent.newBuilder()
+      .setLoggerName("test.logger")
+      .setLevel(Level.INFO)
+      .setMessage(new SimpleMessage("hello"))
+      .build();
+  appender.append(event);
+`</pre>
+
 #### `getName`
 
 ```java
@@ -189,6 +200,11 @@ public String getName()
 ```
 
 Returns the name of this appender, which is `#NAME`.
+
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  String name = appender.getName(); // "InMemory"
+`</pre>
 
 #### `ignoreExceptions`
 
@@ -198,6 +214,11 @@ public boolean ignoreExceptions()
 
 Returns `null` because this appender does not use a `Layout`.
 
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  Layout layout = appender.getLayout(); // null
+`</pre>
+
 #### `getHandler`
 
 ```java
@@ -206,6 +227,11 @@ public ErrorHandler getHandler()
 
 Returns `null` because this appender does not use an `ErrorHandler`.
 
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  ErrorHandler handler = appender.getHandler(); // null
+`</pre>
+
 #### `setHandler`
 
 ```java
@@ -213,6 +239,11 @@ public void setHandler(ErrorHandler handler)
 ```
 
 No-op: this appender does not support setting an `ErrorHandler`.
+
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  appender.setHandler(null); // no-op
+`</pre>
 
 #### `initialize`
 
@@ -264,6 +295,14 @@ public void transfer(Appender appender)
 
 Transfer all log events to another `Appender`
 
+### Example Usage
+<pre>`InMemoryAppender source = new InMemoryAppender();
+  source.start();
+  source.append(event);
+  FileAppender target = ...;
+  source.transfer(target);
+`</pre>
+
 #### `findInMemoryAppender`
 
 ```java
@@ -272,6 +311,13 @@ public static InMemoryAppender findInMemoryAppender()
 
 Finds and returns the `InMemoryAppender` registered in the current Log4j2 configuration,
 or `null` if none is registered.
+
+### Example Usage
+<pre>`InMemoryAppender appender = InMemoryAppender.findInMemoryAppender();
+  if (appender != null) {
+    appender.transfer(anotherAppender);
+  `
+}</pre>
 
 ## See Also
 

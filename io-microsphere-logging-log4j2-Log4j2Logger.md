@@ -218,6 +218,10 @@ public boolean isTraceEnabled()
 
 Creates a new `Log4j2Logger` for the given logger name.
 
+### Example Usage
+<pre>`Log4j2Logger logger = new Log4j2Logger("io.microsphere");
+`</pre>
+
 #### `trace`
 
 ```java

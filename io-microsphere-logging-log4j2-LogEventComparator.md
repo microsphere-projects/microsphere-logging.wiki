@@ -96,6 +96,12 @@ Compares two `LogEvent` instances by their logging timestamp.
 Returns a negative integer, zero, or a positive integer if the first event's time
 is earlier than, equal to, or later than the second.
 
+### Example Usage
+<pre>`LogEvent event1 = ...; // earlier event
+  LogEvent event2 = ...; // later event
+  int result = LogEventComparator.INSTANCE.compare(event1, event2);
+  // result
+
 ## See Also
 
 - `LogEvent#getTimeMillis()`

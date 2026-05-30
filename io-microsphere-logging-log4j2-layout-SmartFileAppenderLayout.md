@@ -135,6 +135,11 @@ public byte[] getFooter()
 Creates a new `SmartFileAppenderLayout` that inspects the given `LoggerContext`
 to select the appropriate delegating `Layout` per logger name.
 
+### Example Usage
+<pre>`LoggerContext context = (LoggerContext) LogManager.getContext(false);
+  SmartFileAppenderLayout layout = new SmartFileAppenderLayout<>(context);
+`</pre>
+
 #### `getHeader`
 
 ```java

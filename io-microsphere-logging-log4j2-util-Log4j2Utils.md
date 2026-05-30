@@ -154,6 +154,10 @@ public static void doInLogger(Consumer<Logger> loggerConsumer)
 
 Apply the given `Consumer` to each `Logger` in the current `LoggerContext`.
 
+### Example Usage
+<pre>`Log4j2Utils.doInLogger(logger -> logger.setLevel(Level.DEBUG));
+`</pre>
+
 #### `addAppender`
 
 ```java
@@ -161,6 +165,12 @@ public static void addAppender(Appender appender, Iterable<Logger> loggers)
 ```
 
 Add the given `Appender` to the specified `Logger` instances.
+
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  Collection loggers = Log4j2Utils.getLoggers();
+  Log4j2Utils.addAppender(appender, loggers);
+`</pre>
 
 #### `addAppenderForAllLoggers`
 
@@ -170,6 +180,11 @@ public static void addAppenderForAllLoggers(Appender appender)
 
 Add the given `Appender` to all `Logger` instances in the current `LoggerContext`.
 
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  Log4j2Utils.addAppenderForAllLoggers(appender);
+`</pre>
+
 #### `removeAppender`
 
 ```java
@@ -178,6 +193,12 @@ public static void removeAppender(Appender appender, Iterable<Logger> loggers)
 
 Remove the given `Appender` from the specified `Logger` instances.
 
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  Collection loggers = Log4j2Utils.getLoggers();
+  Log4j2Utils.removeAppender(appender, loggers);
+`</pre>
+
 #### `removeAppenderForAllLoggers`
 
 ```java
@@ -185,6 +206,11 @@ public static void removeAppenderForAllLoggers(Appender appender)
 ```
 
 Remove the given `Appender` from all `Logger` instances in the current `LoggerContext`.
+
+### Example Usage
+<pre>`InMemoryAppender appender = Log4j2Utils.findAppender(InMemoryAppender.NAME);
+  Log4j2Utils.removeAppenderForAllLoggers(appender);
+`</pre>
 
 ## See Also
 
