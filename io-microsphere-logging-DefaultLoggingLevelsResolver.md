@@ -61,7 +61,7 @@ import io.microsphere.logging.DefaultLoggingLevelsResolver;
 
 | Method | Description |
 |--------|-------------|
-| `resolve` | Resolve the supported logging levels from the specified logging level class |
+| `resolve` | Protected constructor for singleton instance. |
 
 ### Method Details
 
@@ -71,6 +71,12 @@ import io.microsphere.logging.DefaultLoggingLevelsResolver;
 public Set<String> resolve(Class<?> levelClass)
 ```
 
+Protected constructor for singleton instance.
+/
+protected DefaultLoggingLevelsResolver() {
+}
+
+/**
 Resolve the supported logging levels from the specified logging level class
 
 
