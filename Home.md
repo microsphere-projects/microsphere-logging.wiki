@@ -42,6 +42,10 @@ Welcome to the **Microsphere Logging Framework** wiki! This documentation is aut
 
 - 📦 [InMemoryAppender](io-microsphere-logging-log4j2-appender-InMemoryAppender) - Class - Since 1.0.0
 
+**`io.microsphere.logging.log4j2.constants`**
+
+- 🔌 [PropertyConstants](io-microsphere-logging-log4j2-constants-PropertyConstants) - Interface - Since 1.0.0
+
 **`io.microsphere.logging.log4j2.layout`**
 
 - 📦 [DelegatingLayout](io-microsphere-logging-log4j2-layout-DelegatingLayout) - Class - Since 1.0.0
@@ -69,6 +73,10 @@ Welcome to the **Microsphere Logging Framework** wiki! This documentation is aut
 - 🔌 [Logging](io-microsphere-logging-Logging) - Interface - Since 1.0.0
 - 🔌 [LoggingLevelsResolver](io-microsphere-logging-LoggingLevelsResolver) - Interface - Since 1.0.0
 - 📦 [LoggingUtils](io-microsphere-logging-LoggingUtils) - Class - Since 1.0.0
+
+**`io.microsphere.logging.constants`**
+
+- 🔌 [PropertyConstants](io-microsphere-logging-constants-PropertyConstants) - Interface - Since 1.0.0
 
 **`io.microsphere.logging.jmx`**
 

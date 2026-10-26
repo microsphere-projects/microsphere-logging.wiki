@@ -37,6 +37,20 @@ This component is tested and compatible with the following Java versions:
 
 ### Method Examples
 
+#### `setMaxCapacity`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  appender.setMaxCapacity(1000);
+```
+
+#### `getMaxCapacity`
+
+```java
+InMemoryAppender appender = new InMemoryAppender();
+  int capacity = appender.getMaxCapacity();
+```
+
 #### `append`
 
 ```java
@@ -154,7 +168,9 @@ import io.microsphere.logging.log4j2.appender.InMemoryAppender;
 
 | Method | Description |
 |--------|-------------|
-| `append` | The name of `InMemoryAppender` |
+| `setMaxCapacity` | The name of `InMemoryAppender` |
+| `getMaxCapacity` | Returns the maximum capacity of log events to be recorded in memory. |
+| `append` | Appends the given `LogEvent` to the in-memory collection. |
 | `getName` | Returns the name of this appender, which is `#NAME`. |
 | `ignoreExceptions` | Returns `null` because this appender does not use a `Layout`. |
 | `getHandler` | Returns `null` because this appender does not use an `ErrorHandler`. |
@@ -167,19 +183,56 @@ import io.microsphere.logging.log4j2.appender.InMemoryAppender;
 
 ### Method Details
 
-#### `append`
+#### `setMaxCapacity`
 
 ```java
-public void append(LogEvent event)
+public void setMaxCapacity(int maxCapacity)
 ```
 
 The name of `InMemoryAppender`
 /
 public static final String NAME = "InMemory";
 
+/**
+The property name prefix of `InMemoryAppender`: "microsphere.logging.log4j2.appender.in-memory."
+/
+public static final String PROPERTY_NAME_PREFIX = MICROSPHERE_LOG4J2_APPENDER_PROPERTY_NAME_PREFIX + "in-memory.";
+
+/**
+The property name of the maximum capacity of log events: "microsphere.logging.log4j2.appender.in-memory.max-capacity"
+/
+public static final String LOG_EVENTS_MAX_CAPACITY_PROPERTY_NAME = PROPERTY_NAME_PREFIX + "max-capacity";
+
+/**
+The default value of the maximum capacity of log events: "99999"
+/
+public static final String DEFAULT_LOG_EVENTS_MAX_CAPACITY = "99999";
+
 private final ConcurrentSkipListSet logEvents = new ConcurrentSkipListSet<>(INSTANCE);
 
 /**
+The maximum capacity of log events to be recorded in memory. When the capacity is exceeded, the oldest log event will be evicted.
+/
+
+#### `getMaxCapacity`
+
+```java
+public int getMaxCapacity()
+```
+
+Returns the maximum capacity of log events to be recorded in memory.
+
+### Example Usage
+<pre>`InMemoryAppender appender = new InMemoryAppender();
+  int capacity = appender.getMaxCapacity();
+`</pre>
+
+#### `append`
+
+```java
+public void append(LogEvent event)
+```
+
 Appends the given `LogEvent` to the in-memory collection.
 
 ### Example Usage
